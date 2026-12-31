@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Academic Risk Alert System</title>
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172554;
+}
+header {
+    background: #12346b;
+    color: white;
+    padding: 25px 35px;
+}
+header h1 { margin: 0 0 8px; }
+header p { margin: 0; color: #dbeafe; }
+.container { padding: 25px; max-width: 1200px; margin: auto; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+button {
+    border: 0; padding: 12px 20px; border-radius: 7px;
+    background: #dbeafe; color: #12346b;
+    cursor: pointer; font-weight: bold;
+}
+button.active, button:hover { background: #12346b; color: white; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 18px; }
+.card {
+    background: white; padding: 22px; border-radius: 12px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+.card h3 { color: #64748b; font-size: 14px; }
+.number { font-size: 30px; font-weight: bold; }
+section { margin-top: 25px; }
+.panel {
+    background: white; border-radius: 12px; padding: 22px;
+    box-shadow: 0 3px 12px #0000000c;
+}
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+th { background: #eff6ff; }
+.risk { color: #b91c1c; font-weight: bold; }
+.safe { color: #15803d; font-weight: bold; }
+input {
+    padding: 10px; width: 100%; margin: 7px 0 15px;
+    border: 1px solid #cbd5e1; border-radius: 6px;
+}
+.predict { background: #12346b; color: white; }
+.result { margin-top: 15px; padding: 15px; border-radius: 8px; }
+.hidden { display: none; }
+footer { text-align: center; padding: 25px; color: #64748b; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎓 AI Academic Risk Alert System</h1>
+    <p>Student Academic Performance Monitoring Dashboard</p>
+</header>
+
+<div class="container">
+
+<nav>
+    <button class="active" onclick="showPage('dashboard',this)">Dashboard</button>
+    <button onclick="showPage('records',this)">Student Records</button>
+    <button onclick="showPage('prediction',this)">Risk Prediction</button>
+    <button onclick="showPage('about',this)">About Project</button>
+</nav>
+
+<div id="dashboard">
+    <h2>Academic Overview</h2>
+    <div class="cards">
+        <div class="card"><h3>Total Students</h3><div class="number" id="total">500</div></div>
+        <div class="card"><h3>At Risk</h3><div class="number" id="atRisk">0</div></div>
+        <div class="card"><h3>Not At Risk</h3><div class="number" id="safeCount">0</div></div>
+    </div>
+
+    <section class="panel">
+        <h2>Risk Distribution</h2>
+        <p id="distribution"></p>
+        <div style="height:18px;background:#e2e8f0;border-radius:10px;overflow:hidden">
+            <div id="riskBar" style="height:100%;background:#dc5555;width:0%"></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>System Overview</h2>
+        <p>Monitor academic indicators and identify students who may benefit from additional support.</p>
+        <p>Indicators: Attendance, assignments, quizzes, assessments and learning activity.</p>
+    </section>
+</div>
+
+<div id="records" class="hidden">
+    <h2>Student Academic Records</h2>
+    <div class="panel">
+        <input id="search" placeholder="Search student ID..." oninput="renderRecords()">
+        <select id="filter" onchange="renderRecords()">
+            <option value="All">All Categories</option>
+            <option value="At Risk">At Risk</option>
+            <option value="Not At Risk">Not At Risk</option>
+        </select>
+        <div style="overflow-x:auto">
+            <table>
+                <thead><tr><th>Student ID</th><th>Attendance</th><th>Assignments</th><th>Quiz</th><th>Assessment</th><th>Risk</th></tr></thead>
+                <tbody id="recordsBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="prediction" class="hidden">
+    <h2>Student Risk Prediction</h2>
+    <div class="panel">
+        <p>Enter fictional student academic information:</p>
+
+        <label>Attendance (%)</label>
+        <input type="number" id="attendance" min="0" max="100" value="58">
+
+        <label>Assignment Completion (%)</label>
+        <input type="number" id="assignments" min="0" max="100" value="45">
+
+        <label>Quiz Marks</label>
+        <input type="number" id="quiz" min="0" max="100" value="52">
+
+        <label>Assessment Score</label>
+        <input type="number" id="assessment" min="0" max="100" value="49">
+
+        <label>Learning Activity (1–10)</label>
+        <input type="number" id="activity" min="1" max="10" value="3">
+
+        <button class="predict" onclick="predictRisk()">Predict Academic Risk</button>
+        <div id="result"></div>
+    </div>
+</div>
+
+<div id="about" class="hidden">
+    <h2>About This Project</h2>
+    <div class="panel">
+        <h3>AI Academic Risk Alert System</h3>
+        <p><b>Purpose:</b> Demonstrate how academic indicators can help identify students who may need academic support.</p>
+        <p><b>Technologies:</b> HTML, CSS, JavaScript, Python, Pandas, Scikit-learn and Random Forest (original model).</p>
+        <p><b>Dataset:</b> 500 fictional student records.</p>
+        <p><b>Model:</b> The original Python model was trained separately. This HTML demonstration uses a simplified illustrative rule, not the trained model.</p>
+        <p><b>Privacy:</b> This demonstration runs locally in your browser.</p>
+    </div>
+</div>
+
+</div>
+
+<footer>AI Academic Risk Alert System | Educational Demonstration</footer>
+
+<script>
+const students = Array.from({length:500}, (_,i) => {
+    const attendance = 40 + Math.floor(Math.random()*61);
+    const assignments = 20 + Math.floor(Math.random()*81);
+    const quiz = 20 + Math.floor(Math.random()*81);
+    const assessment = 20 + Math.floor(Math.random()*81);
+    const activity = 1 + Math.floor(Math.random()*10);
+    const score = (100-attendance)*.30 + (100-assignments)*.20 +
+                  (100-quiz)*.20 + (100-assessment)*.20 +
+                  (10-activity)*10*.10;
+    return {
+        id:"STU"+String(i+1).padStart(3,"0"),
+        attendance, assignments, quiz, assessment,
+        risk:score >= 50 ? "At Risk" : "Not At Risk"
+    };
+});
+
+function showPage(page,btn) {
+    ["dashboard","records","prediction","about"].forEach(p =>
+        document.getElementById(p).classList.add("hidden"));
+    document.getElementById(page).classList.remove("hidden");
+    document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+}
+
+function updateDashboard() {
+    const risky = students.filter(s=>s.risk==="At Risk").length;
+    const safe = students.length-risky;
+    document.getElementById("total").textContent=students.length;
+    document.getElementById("atRisk").textContent=risky;
+    document.getElementById("safeCount").textContent=safe;
+    document.getElementById("distribution").textContent =
+        risky+" At Risk | "+safe+" Not At Risk";
+    document.getElementById("riskBar").style.width=(risky/students.length*100)+"%";
+}
+
+function renderRecords() {
+    const query=document.getElementById("search").value.toLowerCase();
+    const filter=document.getElementById("filter").value;
+    const filtered=students.filter(s =>
+        s.id.toLowerCase().includes(query) &&
+        (filter==="All" || s.risk===filter));
+    document.getElementById("recordsBody").innerHTML=filtered.slice(0,100).map(s=>
+        `<tr><td>${s.id}</td><td>${s.attendance}%</td><td>${s.assignments}%</td>
+        <td>${s.quiz}</td><td>${s.assessment}</td>
+        <td class="${s.risk==="At Risk"?"risk":"safe"}">${s.risk}</td></tr>`
+    ).join("");
+}
+
+function predictRisk() {
+    const a=Number(document.getElementById("attendance").value);
+    const b=Number(document.getElementById("assignments").value);
+    const q=Number(document.getElementById("quiz").value);
+    const e=Number(document.getElementById("assessment").value);
+    const l=Number(document.getElementById("activity").value);
+
+    if (![a,b,q,e].every(v=>Number.isFinite(v)&&v>=0&&v<=100) ||
+        !Number.isFinite(l)||l<1||l>10) {
+        document.getElementById("result").innerHTML=
+            '<p class="risk">Please enter valid values within the displayed ranges.</p>';
+        return;
+    }
+
+    const score=(100-a)*.30+(100-b)*.20+(100-q)*.20+
+                (100-e)*.20+(10-l)*10*.10;
+    const risk=score>=50;
+    let notes=[];
+    if(a<75) notes.push("Attendance is below 75%");
+    if(b<60) notes.push("Assignment completion is below 60%");
+    if(q<50) notes.push("Quiz marks are below 50");
+
+    document.getElementById("result").innerHTML=
+        `<div class="result" style="background:${risk?'#fee2e2':'#dcfce7'}">
+        <h3>${risk?'At Risk':'Not At Risk'}</h3>
+        <p>Illustrative risk score: ${score.toFixed(1)}</p>
+        <b>Indicators to review:</b>
+        <p>${notes.length?notes.join("<br>"):"No listed warning indicators."}</p>
+        </div>
+        <p>This is a rule-based demonstration, not a prediction from your trained machine-learning model. Any alert requires human review.</p>`;
+}
+
+updateDashboard();
+renderRecords();
+</script>
+
+</body>
+</html>
